@@ -5,11 +5,10 @@
   /* ---------- typing tagline ---------- */
   const typed = document.getElementById("typed");
   const phrases = [
-    "student in Ireland",
-    "tech nerd",
-    "Roblox map builder",
+    "student!",
+    "Roblox developer",
     "ex-YouTuber",
-    "making things on the internet",
+    
   ];
   if (typed && !reduceMotion) {
     let pi = 0, ci = phrases[0].length, deleting = true;
