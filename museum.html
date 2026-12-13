@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Museum - elpear</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&family=Funnel+Display:wght@700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="site-name" href="index.html">elpear.dev</a>
+    <nav aria-label="Main">
+      <a href="index.html">Home</a>
+      <a href="projects.html" aria-current="page">Projects</a>
+      <a href="about.html">About</a>
+    </nav>
+  </header>
+
+  <main>
+    <p class="back"><a href="projects.html">Back to projects</a></p>
+    <h1>Museum</h1>
+    <p class="meta">A map for Flee the Facility on Roblox, built in 2025 and 2026.</p>
+    <p>
+      Museum has a big octagonal main hall in the middle, with themed galleries
+      wrapped around it: ancient Egypt, Vikings, the ice age, old computers and more.
+    </p>
+    <p>
+      I did about 85% of the work myself. The people who helped with the rest are
+      listed in the credits on the game page.
+    </p>
+    <a class="button" href="https://www.roblox.com/games/112019146020020/Museum">Play it on Roblox</a>
+
+    <figure>
+      <img src="media/museum-overhead.jpg" width="1241" height="1097"
+           alt="Overhead view of the whole museum with the roof removed, showing the octagonal main hall surrounded by smaller rooms, and a car park along the bottom.">
+      <figcaption>The whole museum from above. The entrance and car park are at the bottom.</figcaption>
+    </figure>
+
+    <h2 id="inside">Inside</h2>
+
+    <div class="carousel">
+      <div class="carousel-viewport">
+      <div class="carousel-track">
+        <figure class="slide">
+          <img src="media/museumh.jpg" width="709" height="432"
+               alt="A dim gallery lit by a sun-shaped lamp, with a model pyramid in a glass case labelled The Pyramid.">
+          <figcaption>Ancient Egypt room / Credit: <a href="https://www.roblox.com/users/182336799/profile">Fifi</a></figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="media/museumi.jpg" width="763" height="432"
+               alt="A gallery with round painted shields along the back wall, wooden chests, and an info board with a horned helmet.">
+          <figcaption>The Viking room, featuring a large wooden sailboat.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="media/museumf.jpg" width="743" height="432"
+               alt="A woolly mammoth model in a snowy enclosure, seen through frosted glass with Do not touch signs on either side.">
+          <figcaption>The ice age exhibit / Credit: <a href="https://www.roblox.com/users/182336799/profile">Fifi</a></figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="media/museumc.jpg" width="768" height="420"
+               alt="An old beige computer with a green text screen on a wooden table, in front of a lit info board.">
+          <figcaption>The Technology exhibit, featuring an Apple II.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="media/museuma.jpg" width="768" height="427"
+               alt="A sunken room reached by stairs on both sides, with a roped-off exhibit in the middle and display panels on the walls.">
+          <figcaption>A sunken gallery with a roped-off exhibit in the middle.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="media/museumd.jpg" width="737" height="432"
+               alt="A wood-panelled exhibit hall with ceiling lights, display cases and an info board.">
+          <figcaption>Medieval exhibit, one of the first rooms I built.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="media/museumg.jpg" width="717" height="432"
+               alt="A classroom with rows of wooden desks and stools facing a whiteboard.">
+          <figcaption>The "learning center" room.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="media/museume.jpg" width="725" height="432"
+               alt="A corridor under strip lights, with green walls and info boards leading to another gallery.">
+          <figcaption>Long corridor room.</figcaption>
+        </figure>
+        <figure class="slide">
+          <img src="media/museumb.jpg" width="725" height="432"
+               alt="A dark hall seen between two stone pillars, with a glowing screen on a long display table.">
+          <figcaption>The large circular room - the paeleontology exhibit! Featuring a large t-rex skeleton.</figcaption>
+        </figure>
+        </div>
+      </div>
+      <div class="carousel-arrows" hidden>
+        <button type="button" class="carousel-prev" aria-label="Previous screenshot">&larr;</button>
+        <button type="button" class="carousel-next" aria-label="Next screenshot">&rarr;</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>Have a message? Email me at <a href="mailto:hi@elpear.dev">hi@elpear.dev</a>.</p>
+    <p>© 2026 elpear - <a href="https://github.com/Elpearr">GitHub</a></p>
+  </footer>
+
+  <script src="carousel.js"></script>
+</body>
+</html>

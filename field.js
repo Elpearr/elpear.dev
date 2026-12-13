@@ -1,19 +1,13 @@
-// interactive dot field + typing tagline for the landing page
+// dot pear mark + typing tagline for the landing page
 (() => {
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ---------- typing tagline ---------- */
   const typed = document.getElementById("typed");
-  const phrases = [
-    "student!",
-    "Roblox developer",
-    "ex-YouTuber",
-    
-  ];
+  const phrases = ["Student", "Roblox developer", "Ex-YouTuber"];
   if (typed && !reduceMotion) {
     let pi = 0, ci = phrases[0].length, deleting = true;
     const tick = () => {
-      const word = phrases[pi];
       if (deleting) {
         ci--;
         if (ci <= 0) { deleting = false; pi = (pi + 1) % phrases.length; }
@@ -29,108 +23,88 @@
     setTimeout(tick, 1800);
   }
 
-  /* ---------- dot field ---------- */
-  const canvas = document.getElementById("field");
+  /* ---------- dot pear ---------- */
+  const canvas = document.getElementById("pear");
   if (!canvas) return;
   const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  canvas.width = W * dpr; canvas.height = H * dpr;
+  canvas.style.width = W + "px"; canvas.style.height = H + "px";
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-  const GAP = 28;
-  const RADIUS = 170;       // cursor influence radius
-  const PUSH = 22;          // max displacement
-  let W, H, cols, rows;
-  const mouse = { x: -9999, y: -9999, tx: -9999, ty: -9999, active: false, lastMove: 0 };
-  const ripples = [];
+  const GAP = 6;
+  const DOT = 2.5;
+  const RADIUS = 40;   // cursor influence
+  const PUSH = 10;     // max displacement
 
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    W = window.innerWidth; H = window.innerHeight;
-    canvas.width = W * dpr; canvas.height = H * dpr;
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cols = Math.ceil(W / GAP) + 1;
-    rows = Math.ceil(H / GAP) + 1;
-    if (reduceMotion) draw(performance.now());
+  // pear outline as a signed distance field: two circles blended together
+  const circle = (x, y, cx, cy, r) => Math.hypot(x - cx, y - cy) - r;
+  const smin = (a, b, k) => {
+    const h = Math.max(k - Math.abs(a - b), 0) / k;
+    return Math.min(a, b) - h * h * k * 0.25;
+  };
+  const inPear = (x, y) =>
+    smin(circle(x, y, 66, 124, 46), circle(x, y, 70, 60, 21), 26) < 0;
+  const inStem = (x, y) => y > 14 && y < 42 && Math.abs(x - (71 + (42 - y) * 0.25)) < 2.5;
+  // leaf: an ellipse tilted up and to the right of the stem
+  const inLeaf = (x, y) => {
+    const a = -0.5, dx = x - 92, dy = y - 26;
+    const u = dx * Math.cos(a) + dy * Math.sin(a);
+    const v = -dx * Math.sin(a) + dy * Math.cos(a);
+    return (u * u) / (15 * 15) + (v * v) / (6 * 6) < 1;
+  };
+
+  const dots = [];
+  for (let y = GAP / 2; y < H; y += GAP) {
+    for (let x = GAP / 2; x < W; x += GAP) {
+      if (inPear(x, y)) dots.push({ bx: x, by: y, x, y, stem: false });
+      else if (inStem(x, y) || inLeaf(x, y)) dots.push({ bx: x, by: y, x, y, stem: true });
+    }
   }
 
-  window.addEventListener("pointermove", e => {
-    mouse.tx = e.clientX; mouse.ty = e.clientY;
-    if (!mouse.active) { mouse.x = mouse.tx; mouse.y = mouse.ty; }
-    mouse.active = true;
-    mouse.lastMove = performance.now();
-  });
-  document.addEventListener("pointerleave", () => { mouse.active = false; });
+  const mouse = { x: -999, y: -999 };
+  let running = false;
 
-  window.addEventListener("pointerdown", e => {
-    if (e.target.closest("a, button")) return;
-    ripples.push({ x: e.clientX, y: e.clientY, t: performance.now() });
-    if (ripples.length > 6) ripples.shift();
-  });
-
-  function draw(now) {
-    // when idle, a ghost cursor drifts around so the field never looks dead
-    const idle = !mouse.active || now - mouse.lastMove > 4000;
-    if (idle && !reduceMotion) {
-      const s = now / 1000;
-      mouse.tx = W * (0.5 + 0.35 * Math.sin(s * 0.37));
-      mouse.ty = H * (0.5 + 0.3 * Math.sin(s * 0.53 + 1));
-    }
-    mouse.x += (mouse.tx - mouse.x) * (idle ? 0.03 : 0.18);
-    mouse.y += (mouse.ty - mouse.y) * (idle ? 0.03 : 0.18);
-
+  function draw() {
     ctx.clearRect(0, 0, W, H);
-    const t = now / 1000;
-
-    for (let i = 0; i < ripples.length; i++) {
-      if (now - ripples[i].t > 1600) { ripples.splice(i, 1); i--; }
-    }
-
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const bx = c * GAP + (r % 2 ? GAP / 2 : 0);
-        const by = r * GAP;
-        let x = bx, y = by, glow = 0;
-
-        if (!reduceMotion) {
-          // cursor push
-          const dx = bx - mouse.x, dy = by - mouse.y;
-          const d = Math.hypot(dx, dy);
-          if (d < RADIUS && d > 0.01) {
-            const f = 1 - d / RADIUS;
-            const k = f * f * PUSH;
-            x += (dx / d) * k; y += (dy / d) * k;
-            glow = Math.max(glow, f);
-          }
-          // click shockwaves
-          for (const rp of ripples) {
-            const age = (now - rp.t) / 1000;
-            const front = age * 650;
-            const rx = bx - rp.x, ry = by - rp.y;
-            const rd = Math.hypot(rx, ry);
-            const band = 1 - Math.abs(rd - front) / 60;
-            if (band > 0 && rd > 0.01) {
-              const fade = Math.max(0, 1 - age / 1.6);
-              const k = band * 14 * fade;
-              x += (rx / rd) * k; y += (ry / rd) * k;
-              glow = Math.max(glow, band * fade);
-            }
-          }
-          // gentle breathing so it's alive
-          y += Math.sin(t * 1.2 + bx * 0.015 + by * 0.01) * 1.2;
-        }
-
-        const size = 1.1 + glow * 2.2;
-        if (glow > 0.02) {
-          ctx.fillStyle = `rgba(159, 211, 107, ${0.18 + glow * 0.8})`;
-        } else {
-          ctx.fillStyle = "rgba(255, 255, 255, 0.09)";
-        }
-        ctx.fillRect(x - size / 2, y - size / 2, size, size);
+    let moving = false;
+    for (const d of dots) {
+      let tx = d.bx, ty = d.by, near = 0;
+      const dx = d.bx - mouse.x, dy = d.by - mouse.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist < RADIUS && dist > 0.01) {
+        near = 1 - dist / RADIUS;
+        tx += (dx / dist) * near * near * PUSH;
+        ty += (dy / dist) * near * near * PUSH;
       }
-    }
+      d.x += (tx - d.x) * 0.2;
+      d.y += (ty - d.y) * 0.2;
+      if (Math.abs(tx - d.x) > 0.05 || Math.abs(ty - d.y) > 0.05) moving = true;
 
-    if (!reduceMotion) requestAnimationFrame(draw);
+      ctx.fillStyle = near > 0.05 ? "#8FAEDB" : d.stem ? "#B7C3F3" : "#EEF0F3";
+      ctx.globalAlpha = near > 0.05 ? 1 : 0.55;
+      ctx.fillRect(d.x - DOT / 2, d.y - DOT / 2, DOT, DOT);
+    }
+    ctx.globalAlpha = 1;
+    // only keep animating while dots are still settling
+    running = moving;
+    if (running) requestAnimationFrame(draw);
   }
 
-  window.addEventListener("resize", resize);
-  resize();
-  if (!reduceMotion) requestAnimationFrame(draw);
+  function kick() {
+    if (!running && !reduceMotion) { running = true; requestAnimationFrame(draw); }
+  }
+
+  if (!reduceMotion) {
+    window.addEventListener("pointermove", e => {
+      const r = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - r.left;
+      mouse.y = e.clientY - r.top;
+      kick();
+    });
+    document.addEventListener("pointerleave", () => { mouse.x = mouse.y = -999; kick(); });
+  }
+
+  draw();
 })();

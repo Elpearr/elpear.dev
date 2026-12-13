@@ -3,33 +3,41 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>elpear · projects</title>
+  <title>Projects - elpear</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
-  
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&family=Funnel+Display:wght@700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header>
-    <a href="index.html">elpear.dev</a>
-    <nav>
+    <a class="site-name" href="index.html">elpear.dev</a>
+    <nav aria-label="Main">
       <a href="index.html">Home</a>
-      <a href="projects.html" class="current">Projects</a>
+      <a href="projects.html" aria-current="page">Projects</a>
       <a href="about.html">About</a>
     </nav>
   </header>
 
   <main>
-    <h1>*cricket noises*</h1>
-    <p>projects page coming soon!</p>
+    <h1>Projects</h1>
+    <p>Things I've made. More will go up here as I finish them, and my code is on <a href="https://github.com/Elpearr">GitHub</a>.</p>
+
+    <article class="project">
+      <h2><a href="museum.html">Museum</a></h2>
+      <p class="meta">Roblox Flee the Facility map submission | Built from 2025 - 2026</p>
+      <a href="museum.html" tabindex="-1" aria-hidden="true">
+        <img src="media/museum-overhead.jpg" width="1241" height="1097" alt="">
+      </a>
+      <p>It has lots of different exhibitions, that all play centrally around a circular main hall. As a first proper attempt at making a map, I'm still proud of it.</p>
+    </article>
   </main>
 
   <footer>
-    <p><strong>Have a message?</strong> <a href="mailto:hi@elpear.dev">Email me!</a></p>
-    <p>© 2026 elpear · <a href="https://github.com/Elpearr">GitHub</a></p>
+    <p>Have a message? Email me at <a href="mailto:hi@elpear.dev">hi@elpear.dev</a>.</p>
+    <p>© 2026 elpear - <a href="https://github.com/Elpearr">GitHub</a></p>
   </footer>
 </body>
 </html>

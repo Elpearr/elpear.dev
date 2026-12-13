@@ -7,42 +7,58 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bitter:ital,wght@0,100..900;1,100..900&family=Manrope:wght@200..800&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;600&family=Funnel+Display:wght@700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
 </head>
 <body class="home">
-  <canvas id="field" aria-hidden="true"></canvas>
-
   <header>
-    <a href="index.html">elpear.dev</a>
-    <nav>
-      <a href="index.html" class="current">Home</a>
+    <a class="site-name" href="index.html">elpear.dev</a>
+    <nav aria-label="Main">
+      <a href="index.html" aria-current="page">Home</a>
       <a href="projects.html">Projects</a>
       <a href="about.html">About</a>
     </nav>
   </header>
 
   <main class="hero">
-    <p class="status"><span class="dot"></span> workin' hard or hardly workin'</p>
-    <h1><i>hi!</i> I'm <span class="name">Callum</span>.</h1>
+    <canvas id="pear" width="144" height="176" aria-hidden="true"></canvas>
+    <h1><i>hi!</i> I'm Callum.</h1>
     <p class="tagline">
-      <span id="typed"></span><span class="caret" aria-hidden="true"></span>
+      <span id="typed">Student</span><span class="caret" aria-hidden="true"></span>
+    </p>
+    <p class="status">Currently workin' hard or hardly workin'.</p>
+
+    <a class="button" href="projects.html">See my projects</a>
+    <p class="elsewhere">
+      You can also <a href="about.html">read about me</a>, look at my code on
+      <a href="https://github.com/Elpearr">GitHub</a>, or see my old YouTube channels.
     </p>
 
-    <div class="links">
-      <a class="btn primary" href="projects.html">see my projects →</a>
-      <a class="btn" href="about.html">about me</a>
-      <a class="btn" href="https://github.com/Elpearr">GitHub</a>
-      <a class="btn" href="https://www.youtube.com/@Elpearr">YouTube</a>
-      <a class="btn" href="https://www.youtube.com/@callumNitrate">Second YouTube</a>
+    <!-- channel details are copied by hand from YouTube (last updated 13 December 2026) -->
+    <div class="channels">
+      <a class="channel" href="https://www.youtube.com/@Elpearr">
+        <span class="channel-avatar"><img src="media/yt-elpear.jpg" width="56" height="56" alt=""></span>
+        <span class="channel-text">
+          <span class="channel-name">Elpear</span>
+          <span class="channel-handle">@Elpearr</span>
+          <span class="channel-stats"><span>156 subscribers</span><span>25 videos</span></span>
+        </span>
+      </a>
+      <a class="channel" href="https://www.youtube.com/@callumNitrate">
+        <span class="channel-avatar"><img src="media/yt-callumnitrate.jpg" width="56" height="56" alt=""></span>
+        <span class="channel-text">
+          <span class="channel-name">callumNitrate</span>
+          <span class="channel-handle">@callumNitrate</span>
+          <span class="channel-stats"><span>7 subscribers</span></span>
+        </span>
+      </a>
     </div>
   </main>
 
   <footer>
-    <p><strong>Have a message?</strong> <a href="mailto:hi@elpear.dev">Email me!</a></p>
-    <p>© 2026 elpear · <a href="https://github.com/Elpearr">GitHub</a></p>
+    <p>Have a message? Email me at <a href="mailto:hi@elpear.dev">hi@elpear.dev</a>.</p>
+    <p>© 2026 elpear</p>
   </footer>
 
   <script src="field.js"></script>
