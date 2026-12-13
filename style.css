@@ -427,3 +427,64 @@ body.home {
 @media (prefers-reduced-motion: reduce) {
   .hero, .caret { animation: none; }
 }
+
+/* ---------- page transitions ---------- */
+/* cross-page view transitions (Chrome, Edge, Safari). other browsers just load the page normally. */
+
+@view-transition {
+  navigation: auto;
+}
+
+/* the header stays put while the page underneath changes */
+header {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root) {
+  animation: page-out 160ms ease-in both;
+}
+
+::view-transition-new(root) {
+  animation: page-in 320ms cubic-bezier(.2, .7, .2, 1) 80ms both;
+}
+
+@keyframes page-out {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes page-in {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+/* projects -> museum: the overhead image and title move into place on the new page */
+.project img,
+.museum-overhead {
+  view-transition-name: museum-map;
+}
+
+.project h2,
+.museum-title {
+  view-transition-name: museum-title;
+  width: fit-content;
+}
+
+::view-transition-group(museum-map),
+::view-transition-group(museum-title) {
+  animation-duration: 450ms;
+  animation-timing-function: cubic-bezier(.2, .7, .2, 1);
+}
+
+/* the image is cropped differently on each page, so crop the snapshots instead of stretching them */
+::view-transition-old(museum-map),
+::view-transition-new(museum-map) {
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
